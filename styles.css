@@ -148,15 +148,30 @@ button, input, select { font: inherit; color: inherit; }
   align-items: flex-end;
   overflow: hidden;
   border-top: 1px solid var(--sos-ash);
+  background: var(--sos-black) url("assets/uv/uv02-poster.jpg") center 42% / cover no-repeat;
 }
-.sos-night-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55) contrast(1.1); }
+.sos-night-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 42%;
+}
 .sos-night::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 20% 100%, rgb(11 11 12 / 0.95), rgb(11 11 12 / 0.2) 70%);
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 42%;
+  background: linear-gradient(to top, rgb(11 11 12 / 0.78) 0%, rgb(11 11 12 / 0.28) 55%, rgb(11 11 12 / 0) 100%);
+  pointer-events: none;
 }
-.sos-night-copy { position: relative; z-index: 1; padding: clamp(40px, 7vw, 110px) clamp(18px, 5vw, 72px); }
+.sos-night-copy { position: relative; z-index: 2; padding: clamp(40px, 7vw, 110px) clamp(18px, 5vw, 72px); }
 
 .sos-list {
   text-align: center;
@@ -439,4 +454,5 @@ button, input, select { font: inherit; color: inherit; }
   .sos-nav-cta::before, .sos-claim-cta, .sos-claim-cta span, .sos-burn-cta { transition: none; }
   .scroll-scrub__chapter { min-height: 100dvh; }
   .scroll-scrub__progress span { transition: none; }
+  .sos-night-video { display: none; }
 }
