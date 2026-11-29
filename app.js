@@ -1,80 +1,33 @@
 (() => {
   const ENDPOINT = "https://sos-waitlist.sonofasavage.workers.dev/api/waitlist";
-  const mq = window.matchMedia("(max-width: 860px)");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  function activeVideo() {
-    const sel = mq.matches ? "video[data-mobile]" : "video[data-desk]";
-    return document.querySelector(sel);
-  }
-
-  function markPainted(video) {
-    const layer = video && video.closest(".scroll-scrub__layer");
-    if (layer) layer.dataset.videoPainted = "true";
-  }
-
-  function bindVideo(video) {
-    if (!video || video.dataset.bound) return;
-    video.dataset.bound = "true";
-    const onReady = () => {
-      if (video.readyState >= 2) markPainted(video);
-    };
-    video.addEventListener("loadeddata", onReady);
-    video.addEventListener("canplay", onReady);
-    onReady();
-  }
-
-  function setupScrub() {
-    const root = document.querySelector(".scroll-scrub");
-    if (!root) return;
-    const chapter = root.querySelector(".scroll-scrub__chapter");
-    document.querySelectorAll(".scroll-scrub__video").forEach(bindVideo);
-
+  function setupNav() {
+    const nav = document.querySelector("[data-nav]");
+    if (!nav) return;
     let ticking = false;
-
     const apply = () => {
       ticking = false;
-      const video = activeVideo();
-      if (!video) return;
-      bindVideo(video);
+      nav.classList.toggle("is-solid", window.scrollY > 40);
+    };
+    window.addEventListener("scroll", () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(apply); }
+    }, { passive: true });
+    apply();
+  }
 
+  function setupUV() {
+    const video = document.querySelector(".hero-uv-video");
+    if (!video) return;
+    const sync = () => {
       if (reduced.matches) {
-        root.style.setProperty("--ss-progress", "1");
-        if (video.paused && video.readyState >= 2) {
-          video.loop = true;
-          video.play().catch(() => {});
-        }
-        return;
-      }
-
-      video.loop = false;
-      if (!video.paused) video.pause();
-
-      const total = Math.max(chapter.offsetHeight - window.innerHeight, 1);
-      const top = chapter.getBoundingClientRect().top;
-      const p = Math.min(Math.max(-top / total, 0), 1);
-      root.style.setProperty("--ss-progress", String(p));
-      if (Number.isFinite(video.duration) && video.duration > 0) {
-        const t = p * Math.max(video.duration - 0.05, 0);
-        if (Math.abs(video.currentTime - t) > 0.04) video.currentTime = t;
+        video.pause();
+      } else {
+        video.play().catch(() => {});
       }
     };
-
-    const requestApply = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(apply);
-      }
-    };
-
-    window.addEventListener("scroll", requestApply, { passive: true });
-    window.addEventListener("resize", requestApply);
-    mq.addEventListener("change", requestApply);
-    reduced.addEventListener("change", requestApply);
-    document.querySelectorAll(".scroll-scrub__video").forEach((video) => {
-      video.addEventListener("loadedmetadata", requestApply);
-    });
-    requestApply();
+    reduced.addEventListener("change", sync);
+    sync();
   }
 
   function setupForm() {
@@ -186,6 +139,7 @@
     });
   }
 
-  setupScrub();
+  setupNav();
+  setupUV();
   setupForm();
 })();

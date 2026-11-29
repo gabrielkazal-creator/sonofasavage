@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Son of a Savage | INFERNO, Model 01</title>
   <meta name="description" content="Forged carbon that lights up in multiple colours under blacklight, with a skeleton dial in fire orange. Join the list.">
+  <meta name="theme-color" content="#0a0908">
   <meta property="og:title" content="Son of a Savage | INFERNO, Model 01">
   <meta property="og:description" content="Forged carbon that lights up in multiple colours under blacklight, with a skeleton dial in fire orange. Join the list.">
   <meta property="og:type" content="website">
@@ -15,142 +16,127 @@
   <meta name="twitter:image" content="assets/og.jpg">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700&display=swap">
+  <link rel="preload" href="fonts/bigshoulders-display-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/uv/uv02-poster.jpg" as="image">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="sos-page">
-    <header class="sos-nav">
-      <a class="sos-wordmark" href="#top" aria-label="Son of a Savage, home">
-        <svg class="sos-claw" viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M20 10c3 14 3 30-3 44 9-12 12-28 3-44z"></path>
-          <path d="M32 8c3 16 3 32-3 48 9-14 12-30 3-48z"></path>
-          <path d="M44 10c3 14 3 30-3 44 9-12 12-28 3-44z"></path>
-        </svg>
-        <span>Son of a Savage</span>
-      </a>
-      <a class="sos-nav-cta" href="#list">Get on the list</a>
-    </header>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="claw" viewBox="0 0 64 64">
+      <path d="M20 10c3 14 3 30-3 44 9-12 12-28 3-44z"></path>
+      <path d="M32 8c3 16 3 32-3 48 9-14 12-30 3-48z"></path>
+      <path d="M44 10c3 14 3 30-3 44 9-12 12-28 3-44z"></path>
+    </symbol>
+  </svg>
 
-    <div id="top">
-      <section class="scroll-scrub" aria-label="INFERNO film">
-        <div class="scroll-scrub__stage">
-          <div class="scroll-scrub__media">
-            <div class="scroll-scrub__layer scroll-scrub__layer--desktop">
-              <img class="scroll-scrub__poster" src="assets/world/scene-01-poster.png" alt="" width="1920" height="1080">
-              <video class="scroll-scrub__video" data-desk muted playsinline preload="auto" poster="assets/world/scene-01-poster.png" disablepictureinpicture>
-                <source src="assets/world/scene-01.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="scroll-scrub__layer scroll-scrub__layer--mobile">
-              <img class="scroll-scrub__poster" src="assets/world/scene-01-mobile-poster.png" alt="" width="1080" height="1920">
-              <video class="scroll-scrub__video" data-mobile muted playsinline preload="auto" poster="assets/world/scene-01-mobile-poster.png" disablepictureinpicture>
-                <source src="assets/world/scene-01-mobile.mp4" type="video/mp4">
-              </video>
-            </div>
-          </div>
-          <div class="scroll-scrub__progress" aria-hidden="true"><span></span></div>
-        </div>
-        <div class="scroll-scrub__story">
-          <article class="scroll-scrub__chapter">
-            <div class="scroll-scrub__chapter-pin">
-              <div class="scroll-scrub__copy">
-                <p class="scroll-scrub__kicker">Model 01</p>
-                <h1 class="scroll-scrub__title">Born in the dark. Built to burn.</h1>
-                <p class="scroll-scrub__body">Forged carbon that lights up in multiple colours under blacklight, and a skeleton dial in fire orange. Model 01 is coming.</p>
-                <ul class="scroll-scrub__tags">
-                  <li>UV-reactive carbon</li>
-                  <li>Skeleton dial</li>
-                  <li>Glow-in-the-dark hours</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-    </div>
+  <header class="nav" data-nav>
+    <a class="wordmark" href="#top" aria-label="Son of a Savage, home">
+      <svg class="claw" aria-hidden="true"><use href="#claw"></use></svg>
+      <span>Son of a Savage</span>
+    </a>
+    <a class="nav-cta" href="#list">Get on the list</a>
+  </header>
 
-    <section class="sos-model" aria-labelledby="model-title">
-      <div class="sos-model-copy">
-        <p class="sos-index">01 / INFERNO</p>
-        <h2 id="model-title" class="sos-h2">Born in the dark.<br>Built to burn.</h2>
-        <p class="sos-lede">A carbon case, a skeleton dial in fire orange, an orange rubber strap, black hardware, and the claw on the buckle. Under blacklight the carbon lights up in multiple colours.</p>
-        <a class="sos-claim-cta" href="#list">Get on the list <span aria-hidden="true">→</span></a>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker"><span>Model 01</span><span class="kicker-rule" aria-hidden="true"></span><span>Pre-launch</span></p>
+        <h1 id="hero-title" class="hero-title">Inferno</h1>
+        <p class="hero-line">Lights off. <em>Watch on.</em></p>
+        <p class="hero-body">Under blacklight the forged carbon case lights up in multiple colours. The hour hand and hour markers glow in the dark.</p>
+        <a class="hero-jump" href="#list">Get on the list <span aria-hidden="true">↓</span></a>
       </div>
-      <figure class="sos-model-figure">
-        <img src="assets/inferno/profile.webp" alt="INFERNO side profile showing the forged carbon case and crown" width="1600" height="800" loading="lazy">
+
+      <figure class="hero-uv">
+        <img class="hero-uv-poster" src="assets/uv/uv02-poster.jpg" alt="INFERNO on the wrist under blacklight, the forged carbon case lit up in multiple colours" width="720" height="1280">
+        <video class="hero-uv-video" muted loop playsinline autoplay preload="auto" poster="assets/uv/uv02-poster.jpg" disablepictureinpicture aria-hidden="true">
+          <source src="assets/uv/uv02.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+        </video>
+        <figcaption class="hero-uv-cap">Under blacklight</figcaption>
       </figure>
+
+      <section id="list" class="list" aria-labelledby="list-title">
+        <div class="list-head">
+          <h2 id="list-title" class="list-title">Get on the list.</h2>
+          <p class="list-lede">Leave your email for first word when INFERNO is ready.</p>
+        </div>
+        <form class="sos-form" id="waitlist-form" action="/api/waitlist" method="post">
+          <input type="hidden" name="model" value="inferno">
+          <input type="hidden" name="source" id="waitlist-source" value="list">
+          <input class="sos-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" name="company">
+          <div class="field field-email">
+            <label for="email-list">Email</label>
+            <input id="email-list" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@domain.com" maxlength="254">
+          </div>
+          <div class="field field-country">
+            <label for="country-list">Country</label>
+            <select id="country-list" name="country" required autocomplete="country-name">
+              <option value="" disabled selected>Choose</option>
+              <option value="United States">United States</option>
+              <option value="United Arab Emirates">United Arab Emirates</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field field-other" id="other-wrap" hidden>
+            <label for="country-other">If other, which country?</label>
+            <input id="country-other" type="text" name="country_other" maxlength="80" placeholder="Your country" autocomplete="country-name">
+          </div>
+          <button class="sos-burn-cta" type="submit"><span>Burn my name in</span><svg class="claw" aria-hidden="true"><use href="#claw"></use></svg></button>
+          <p class="sos-form-note" data-form-note>No spam. We'll only write when there's news.</p>
+        </form>
+      </section>
     </section>
 
-    <section class="sos-details" aria-label="INFERNO details">
-      <article class="sos-detail sos-detail-1">
-        <img src="assets/inferno/three-quarter.webp" alt="INFERNO in forged carbon, three-quarter view" loading="lazy">
-        <h3 class="sos-h3">Forged, not woven</h3>
-        <p>Every case is pressed from chopped carbon. Under blacklight it lights up in multiple colours.</p>
-      </article>
-      <article class="sos-detail sos-detail-2">
-        <img src="assets/inferno/front.webp" alt="INFERNO skeleton dial in fire orange" loading="lazy">
-        <h3 class="sos-h3">Open to the fire</h3>
-        <p>A skeleton dial framed in orange, so the movement is part of the show.</p>
-      </article>
-      <article class="sos-detail sos-detail-3">
-        <img src="assets/inferno/strap.webp" alt="INFERNO on its orange rubber strap" loading="lazy">
-        <h3 class="sos-h3">Made to be worn loud</h3>
-        <p>Orange rubber strap, black hardware, the claw on the buckle.</p>
-      </article>
-    </section>
+    <section class="day" aria-labelledby="day-title">
+      <header class="day-head">
+        <p class="tag">In daylight</p>
+        <h2 id="day-title" class="day-title">Fire orange. Black hardware.</h2>
+      </header>
+      <figure class="day-wide">
+        <img src="assets/inferno/profile.webp" alt="INFERNO side profile: forged carbon case, black crown, orange rubber strap" width="1600" height="800" loading="lazy">
+      </figure>
 
-    <section class="sos-night" aria-labelledby="night-title">
-      <video class="sos-night-video" muted loop playsinline autoplay poster="assets/uv/uv02-poster.jpg" preload="metadata">
-        <source src="assets/uv/uv02.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
-      </video>
-      <div class="sos-night-copy">
-        <h2 id="night-title" class="sos-h2">Lights off.<br>Watch on.</h2>
-        <p class="sos-lede">The hour hand and hour markers glow in the dark. Step under blacklight and the forged carbon case lights up in multiple colours. Made for the hours most watches sleep through.</p>
+      <div class="day-sheet">
+        <figure class="day-front">
+          <img src="assets/inferno/front.webp" alt="INFERNO from the front: skeleton dial in fire orange inside the forged carbon case" width="900" height="1200" loading="lazy">
+        </figure>
+        <div class="sheet">
+          <p class="tag">INFERNO / Model 01</p>
+          <dl class="parts">
+            <div><dt>Case</dt><dd>Forged carbon. Lights up in multiple colours under blacklight.</dd></div>
+            <div><dt>Dial</dt><dd>Skeleton, in fire orange.</dd></div>
+            <div><dt>Lume</dt><dd>Hour hand and hour markers glow in the dark.</dd></div>
+            <div><dt>Strap</dt><dd>Orange rubber.</dd></div>
+            <div><dt>Hardware</dt><dd>Black.</dd></div>
+            <div><dt>Buckle</dt><dd>The claw.</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="day-pair">
+        <figure class="pair-a">
+          <img src="assets/inferno/three-quarter.webp" alt="INFERNO three-quarter view of the forged carbon case" width="1000" height="914" loading="lazy">
+        </figure>
+        <figure class="pair-b">
+          <img src="assets/inferno/strap.webp" alt="INFERNO on its orange rubber strap with black hardware" width="800" height="1200" loading="lazy">
+          <figcaption>Orange rubber. Black hardware. The claw on the buckle.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="list" class="sos-list" aria-labelledby="list-title">
-      <svg class="sos-list-claw" viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M20 10c3 14 3 30-3 44 9-12 12-28 3-44z"></path>
-        <path d="M32 8c3 16 3 32-3 48 9-14 12-30 3-48z"></path>
-        <path d="M44 10c3 14 3 30-3 44 9-12 12-28 3-44z"></path>
-      </svg>
-      <h2 id="list-title" class="sos-h2">Get on the list.</h2>
-      <p class="sos-lede">Leave your email for first word when INFERNO is ready.</p>
-      <form class="sos-form" id="waitlist-form" action="/api/waitlist" method="post">
-        <input type="hidden" name="model" value="inferno">
-        <input type="hidden" name="source" id="waitlist-source" value="list">
-        <label class="sos-form-label" for="email-list">Email address</label>
-        <label class="sos-form-label" for="country-list">Country</label>
-        <div class="sos-form-fields">
-          <div class="sos-form-row">
-            <input id="email-list" class="sos-form-input" type="email" name="email" required autocomplete="email" placeholder="you@domain.com" maxlength="254">
-            <input class="sos-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" name="company">
-            <button class="sos-burn-cta" type="submit"><span>Burn my name in</span></button>
-          </div>
-          <select id="country-list" class="sos-form-input sos-form-select" name="country" required autocomplete="country-name">
-            <option value="" disabled selected>Country</option>
-            <option value="United States">United States</option>
-            <option value="United Arab Emirates">United Arab Emirates</option>
-            <option value="Other">Other</option>
-          </select>
-          <div id="other-wrap" hidden>
-            <label class="sos-form-label" for="country-other">If other, which country?</label>
-            <input id="country-other" class="sos-form-input" type="text" name="country_other" maxlength="80" placeholder="Your country" autocomplete="country-name">
-          </div>
-        </div>
-        <p class="sos-form-note" data-form-note>No spam. We'll only write when there's news.</p>
-      </form>
+    <section class="close" aria-labelledby="close-title">
+      <svg class="close-claw" aria-hidden="true"><use href="#claw"></use></svg>
+      <h2 id="close-title" class="close-title">Born in the dark.<br><span>Built to burn.</span></h2>
+      <a class="close-cta" href="#list">Burn my name in</a>
     </section>
-
-    <footer class="sos-footer">
-      <span>© 2026 Son of a Savage</span>
-      <span>Pre-launch. Images show the INFERNO design.</span>
-    </footer>
   </main>
+
+  <footer class="footer">
+    <span>© 2026 Son of a Savage</span>
+    <span>Pre-launch. Images show the INFERNO design.</span>
+  </footer>
+
   <script src="app.js" defer></script>
 </body>
 </html>
