@@ -1,5 +1,5 @@
 (() => {
-  const ENDPOINT = "/api/waitlist";
+  const ENDPOINT = "https://sos-waitlist.sonofasavage.workers.dev/api/waitlist";
   const mq = window.matchMedia("(max-width: 860px)");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
