@@ -1,6 +1,5 @@
 (() => {
   const ENDPOINT = "https://sos-waitlist.sonofasavage.workers.dev/api/waitlist";
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function setupNav() {
     const nav = document.querySelector("[data-nav]");
@@ -19,15 +18,38 @@
   function setupUV() {
     const video = document.querySelector(".hero-uv-video");
     if (!video) return;
-    const sync = () => {
-      if (reduced.matches) {
-        video.pause();
-      } else {
-        video.play().catch(() => {});
-      }
+    const hero = video.closest(".hero-uv") || video;
+
+    const arm = () => {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
     };
-    reduced.addEventListener("change", sync);
-    sync();
+
+    const tryPlay = () => {
+      arm();
+      const attempt = video.play();
+      if (attempt && typeof attempt.catch === "function") attempt.catch(() => {});
+    };
+
+    video.addEventListener("loadeddata", tryPlay);
+    video.addEventListener("canplay", tryPlay);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") tryPlay();
+    });
+    window.addEventListener("pageshow", tryPlay);
+
+    const onGesture = () => tryPlay();
+    hero.addEventListener("touchstart", onGesture, { passive: true });
+    hero.addEventListener("pointerup", onGesture);
+    hero.addEventListener("click", onGesture);
+
+    arm();
+    tryPlay();
   }
 
   function setupForm() {
