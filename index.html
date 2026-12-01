@@ -2,140 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Son of a Savage | INFERNO, Model 01</title>
-  <meta name="description" content="Forged carbon that lights up in multiple colours under blacklight, with a skeleton dial in fire orange. Join the list.">
+  <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0a0908">
-  <meta property="og:title" content="Son of a Savage | INFERNO, Model 01">
-  <meta property="og:description" content="Forged carbon that lights up in multiple colours under blacklight, with a skeleton dial in fire orange. Join the list.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/og.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Son of a Savage | INFERNO, Model 01">
-  <meta name="twitter:description" content="Forged carbon that lights up in multiple colours under blacklight, with a skeleton dial in fire orange. Join the list.">
-  <meta name="twitter:image" content="assets/og.jpg">
-  <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="assets/favicon.png">
-  <link rel="preload" href="fonts/bigshoulders-display-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/uv/uv02-poster.jpg" as="image">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="canonical" href="https://sonofasavage.github.io/">
+  <meta http-equiv="refresh" content="0; url=https://sonofasavage.github.io/">
+  <script>location.replace("https://sonofasavage.github.io/" + location.hash);</script>
+  <style>body{background:#0a0908;color:#f2ece4;font:16px/1.5 system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}a{color:#ff6a1a}</style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="claw" viewBox="0 0 64 64">
-      <path d="M20 10c3 14 3 30-3 44 9-12 12-28 3-44z"></path>
-      <path d="M32 8c3 16 3 32-3 48 9-14 12-30 3-48z"></path>
-      <path d="M44 10c3 14 3 30-3 44 9-12 12-28 3-44z"></path>
-    </symbol>
-  </svg>
-
-  <header class="nav" data-nav>
-    <a class="wordmark" href="#top" aria-label="Son of a Savage, home">
-      <svg class="claw" aria-hidden="true"><use href="#claw"></use></svg>
-      <span>Son of a Savage</span>
-    </a>
-    <a class="nav-cta" href="#list">Get on the list</a>
-  </header>
-
-  <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="kicker"><span>Model 01</span><span class="kicker-rule" aria-hidden="true"></span><span>Pre-launch</span></p>
-        <h1 id="hero-title" class="hero-title">Inferno</h1>
-        <p class="hero-line">Lights off. <em>Watch on.</em></p>
-        <p class="hero-body">Under blacklight the forged carbon case lights up in multiple colours. The hour hand and hour markers glow in the dark.</p>
-        <a class="hero-jump" href="#list">Get on the list <span aria-hidden="true">↓</span></a>
-      </div>
-
-      <figure class="hero-uv">
-        <img class="hero-uv-poster" src="assets/uv/uv02-poster.jpg" alt="INFERNO on the wrist under blacklight, the forged carbon case lit up in multiple colours" width="720" height="1280">
-        <video class="hero-uv-video" src="assets/uv/uv02.mp4" muted loop playsinline webkit-playsinline autoplay preload="auto" poster="assets/uv/uv02-poster.jpg" disablepictureinpicture aria-hidden="true"></video>
-        <figcaption class="hero-uv-cap">Under blacklight</figcaption>
-      </figure>
-
-      <section id="list" class="list" aria-labelledby="list-title">
-        <div class="list-head">
-          <h2 id="list-title" class="list-title">Get on the list.</h2>
-          <p class="list-lede">Leave your email for first word when INFERNO is ready.</p>
-        </div>
-        <form class="sos-form" id="waitlist-form" action="/api/waitlist" method="post">
-          <input type="hidden" name="model" value="inferno">
-          <input type="hidden" name="source" id="waitlist-source" value="list">
-          <input class="sos-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" name="company">
-          <div class="field field-email">
-            <label for="email-list">Email</label>
-            <input id="email-list" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@domain.com" maxlength="254">
-          </div>
-          <div class="field field-country">
-            <label for="country-list">Country</label>
-            <select id="country-list" name="country" required autocomplete="country-name">
-              <option value="" disabled selected>Choose</option>
-              <option value="United States">United States</option>
-              <option value="United Arab Emirates">United Arab Emirates</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-          <div class="field field-other" id="other-wrap" hidden>
-            <label for="country-other">If other, which country?</label>
-            <input id="country-other" type="text" name="country_other" maxlength="80" placeholder="Your country" autocomplete="country-name">
-          </div>
-          <button class="sos-burn-cta" type="submit"><span>Burn my name in</span><svg class="claw" aria-hidden="true"><use href="#claw"></use></svg></button>
-          <p class="sos-form-note" data-form-note>No spam. We'll only write when there's news.</p>
-        </form>
-      </section>
-    </section>
-
-    <section class="day" aria-labelledby="day-title">
-      <header class="day-head">
-        <p class="tag">In daylight</p>
-        <h2 id="day-title" class="day-title">Fire orange. Black hardware.</h2>
-      </header>
-      <figure class="day-wide">
-        <img src="assets/inferno/profile.webp" alt="INFERNO side profile: forged carbon case, black crown, orange rubber strap" width="1600" height="800" loading="lazy">
-      </figure>
-
-      <div class="day-sheet">
-        <figure class="day-front">
-          <img src="assets/inferno/front.webp" alt="INFERNO from the front: skeleton dial in fire orange inside the forged carbon case" width="900" height="1200" loading="lazy">
-        </figure>
-        <div class="sheet">
-          <p class="tag">INFERNO / Model 01</p>
-          <dl class="parts">
-            <div><dt>Case</dt><dd>Forged carbon. Lights up in multiple colours under blacklight.</dd></div>
-            <div><dt>Dial</dt><dd>Skeleton, in fire orange.</dd></div>
-            <div><dt>Lume</dt><dd>Hour hand and hour markers glow in the dark.</dd></div>
-            <div><dt>Strap</dt><dd>Orange rubber.</dd></div>
-            <div><dt>Hardware</dt><dd>Black.</dd></div>
-            <div><dt>Buckle</dt><dd>The claw.</dd></div>
-          </dl>
-        </div>
-      </div>
-
-      <div class="day-pair">
-        <figure class="pair-a">
-          <img src="assets/inferno/three-quarter.webp" alt="INFERNO three-quarter view of the forged carbon case" width="1000" height="914" loading="lazy">
-        </figure>
-        <figure class="pair-b">
-          <img src="assets/inferno/strap.webp" alt="INFERNO on its orange rubber strap with black hardware" width="800" height="1200" loading="lazy">
-          <figcaption>Orange rubber. Black hardware. The claw on the buckle.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="close" aria-labelledby="close-title">
-      <svg class="close-claw" aria-hidden="true"><use href="#claw"></use></svg>
-      <h2 id="close-title" class="close-title">Born in the dark.<br><span>Built to burn.</span></h2>
-      <a class="close-cta" href="#list">Burn my name in</a>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <span>© 2026 Son of a Savage</span>
-    <span>Pre-launch. Images show the INFERNO design.</span>
-  </footer>
-
-  <script src="app.js" defer></script>
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e5712b1435ec45c1a827132af26c5ff4"}'></script><!-- End Cloudflare Web Analytics -->
+  <p>Son of a Savage has moved. <a href="https://sonofasavage.github.io/">Continue to sonofasavage.github.io</a></p>
 </body>
 </html>
